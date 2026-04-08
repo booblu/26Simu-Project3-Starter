@@ -1,0 +1,24 @@
+name: Project 3 Delta Neutrality grading CI
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+    - name: Install Dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+    - name: CI Rule 1 - Aave 借贷与清算机器验收 (Milestone 1)
+      run: |
+        python -m pytest tests/test_milestone_1.py -v
